@@ -1,0 +1,15 @@
+body{
+    font-family: poppins;
+}
+
+.js-rock, .js-paper, .js-scissors, .replayGame {
+    padding: 10px 12px;
+    border-radius: 3px;
+    border: 1px solid #000000;
+    background-color: #000000;
+    color: aliceblue;
+}
+
+p {
+    font-size: 20px;
+}

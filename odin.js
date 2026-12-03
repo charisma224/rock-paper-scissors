@@ -1,63 +1,90 @@
-function getComputerChoice() {
-  const randomNumber = Math.random();
 
-  if (randomNumber > 0 && randomNumber < 1/3) {
-    return "rock";
-  } else if (randomNumber > 1/3 && randomNumber < 2/3) {
-    return "paper"
-  } else if (randomNumber > 2/3 && randomNumber < 1) {
-    return "scissors"
-  }
-}
-
-function getHumanChoice() {
-  return prompt(`Choose between rock, paper and scissors:`)
-}
-
-function playGame() {
   let humanScore = 0;
   let computerScore = 0;
 
-  function playRound(humanChoice, computerChoice) {
-    normalizedHumanChoice = humanChoice.toLowerCase();
+function playGame(playerChoice) {
+  if (humanScore === 5 || computerScore === 5) return;
 
-      console.log(`Your choice is ${normalizedHumanChoice}`);
-      console.log(`Computer choice is ${computerChoice}`);
-
-  if (normalizedHumanChoice === computerChoice) {
-        console.log(`It's a tie! You both chose ${computerChoice}.`);
-      } else if (
-        (normalizedHumanChoice === "rock" && computerChoice === "scissors") ||
-        (normalizedHumanChoice === "paper" && computerChoice === "rock") ||
-        (normalizedHumanChoice === "scissors" && computerChoice === "paper")
-      ) {
-        humanScore++;
-        console.log(`You win! ${normalizedHumanChoice} beats ${computerChoice}.`);
-      } else {
-        computerScore++;
-        console.log(`You lose! ${computerChoice} beats ${normalizedHumanChoice}.`);
-      }
-      console.log(`Your score is: ${humanScore}`);
-      console.log(`Computer score is: ${computerScore}`);
-    }
+  const randomNumber = Math.random();
+  let computerChoice;
+  let result;
 
 
-
-  playRound(getHumanChoice(), getComputerChoice());
-  playRound(getHumanChoice(), getComputerChoice());
-  playRound(getHumanChoice(), getComputerChoice());
-  playRound(getHumanChoice(), getComputerChoice());
-  playRound(getHumanChoice(), getComputerChoice());
-
-  console.log('----- Final Score -----');
-  console.log(`Human: ${humanScore} | Computer: ${computerScore}`);
-
-  if (humanScore > computerScore) {
-    console.log('Congratulations! You won the game!')
-  } else if (computerScore > humanScore) {
-    console.log('Game over! The computer won the game!');
-  } else {
-    console.log('The game ended in a tie!')
+  if (randomNumber >= 0 && randomNumber < 1/3) {
+    computerChoice = 'rock';
+  } else if (randomNumber >= 1/3 && randomNumber < 2/3) {
+    computerChoice = 'paper';
+  } else if (randomNumber >= 2/3 && randomNumber < 1) {
+    computerChoice = 'scissors';
   }
+  
+  if (playerChoice === computerChoice) {
+    result = 'It is a tie!';
+  } else if (playerChoice === 'rock') {
+    if (computerChoice === 'scissors') {
+      result = 'You win!';
+    } else {
+      result = 'You lose!';
+    }
+  } else if (playerChoice === 'paper') {
+    if (computerChoice === 'rock') {
+      result = 'You win!';
+    } else {
+      result = 'You lose!';
+    }
+  } else if (playerChoice === 'scissors') {
+    if (computerChoice === 'paper') {
+      result = 'You win!';
+    } else {
+      result = 'You lose!';
+    }
+  }
+
+  document.querySelector('.playerDisplay').innerHTML = `You chose ${playerChoice}`;
+  document.querySelector('.computerDisplay').innerHTML = `Computer chose ${computerChoice}`;
+  document.querySelector('.resultDisplay').innerHTML = result;
+
+
+if (result === 'You win!') {
+   humanScore++;
+   document.querySelector('.humanScores').innerHTML = `Player: ${humanScore}`;
+} else if (result === 'You lose!') {
+   computerScore++;
+   document.querySelector('.computerScores').innerHTML = `Computer: ${computerScore}`;
 }
-playGame();
+
+if (humanScore === 5 || computerScore === 5) {
+    document.querySelector('.winnerMessage').innerHTML =
+      humanScore === 5
+        ? 'Game Over! You won the game!'
+        : 'Game Over! The computer won the game!';
+  }
+
+}
+
+function resetGame() {
+  humanScore = 0;
+  computerScore = 0;
+  document.querySelector('.humanScores').innerHTML = `Player: ${humanScore}`;
+  document.querySelector('.computerScores').innerHTML = `Computer: ${computerScore}`;
+  document.querySelector('.winnerMessage').innerHTML = '';
+    document.querySelector('.playerDisplay').innerHTML = '';
+  document.querySelector('.computerDisplay').innerHTML = '';
+  document.querySelector('.resultDisplay').innerHTML = '';
+}
+
+document.querySelector('.js-rock').addEventListener('click', () => {
+  playGame('rock');
+})
+
+document.querySelector('.js-paper').addEventListener('click', () => {
+  playGame('paper');
+})
+
+document.querySelector('.js-scissors').addEventListener('click', () => {
+  playGame('scissors');
+})
+
+document.querySelector('.replayGame').addEventListener('click', () => {
+  resetGame();
+})
